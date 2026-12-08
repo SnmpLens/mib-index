@@ -1,0 +1,28 @@
+# Publishes SnmpLens's MIB index every week. Everything it does is
+# SnmpLens/SnmpLens's .github/workflows/mib-index.yml: reviewed there, and run
+# there on every pull request that touches it. This file holds the schedule
+# and hands over the signing key, which lives in this repository alone.
+#
+# The workflow is called at main rather than at a commit: the builder it runs
+# is main's, so the two move together.
+name: Publish the MIB index
+
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  index:
+    uses: SnmpLens/SnmpLens/.github/workflows/mib-index.yml@main
+    with:
+      publish: true
+    secrets:
+      MIB_INDEX_PRIVATE_KEY: ${{ secrets.MIB_INDEX_PRIVATE_KEY }}
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
