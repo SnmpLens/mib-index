@@ -3,8 +3,9 @@
 The index [SnmpLens](https://github.com/SnmpLens/SnmpLens) uses to answer "which MIB defines this OID?" and to fetch
 that MIB with everything it imports.
 
-Each [release](../../releases) is one build: `mib-index.gz`, its Ed25519 signature `mib-index.gz.sig`, and a report
-of what changed since the previous one.
+Each [release](../../releases) is one build: `mib-index.gz`, and for each source `mib-symbols-<source>.gz`, the name,
+OID and kind of every definition its modules hold, each file with its Ed25519 signature (`.sig`), and a report of what
+changed since the previous build.
 
 ## What it holds
 
@@ -35,3 +36,9 @@ SnmpLens, gives the same modules.
 gh attestation verify mib-index.gz --repo SnmpLens/mib-index
 go run ./tools/mibindex verify mib-index.gz mib-index.gz.sig   # in a checkout of SnmpLens
 ```
+
+## License
+
+The index and the files of names are dedicated to the public domain under [CC0 1.0](LICENSE): anyone may use them for
+anything, without asking. It covers what this repository publishes, facts about MIBs, and not the MIBs themselves,
+which belong to their authors.
