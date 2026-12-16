@@ -1,0 +1,19 @@
+# Copies the last releases of the index to this repository's Pages, as each
+# run of publish.yml does after it publishes, without building an index: to
+# put a release there the copy missed, or to copy them the first time.
+# Everything it does is SnmpLens/SnmpLens's .github/workflows/mib-index-pages.yml.
+name: Copy the releases to Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pages:
+    uses: SnmpLens/SnmpLens/.github/workflows/mib-index-pages.yml@main
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
